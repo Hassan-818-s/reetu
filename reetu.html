@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Reetu 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush: #f7e6ea;
+    --rose: #e8a9b8;
+    --deep-rose: #c4677f;
+    --plum: #6b3a4a;
+    --cream: #fff8f5;
+    --gold: #d9a86c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    height:100%;
+    font-family:'Quicksand', sans-serif;
+    background: linear-gradient(160deg, var(--cream) 0%, var(--blush) 100%);
+    color: var(--plum);
+    overflow-x:hidden;
+  }
+  .stage{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 32px 20px;
+    position:relative;
+  }
+  .card{
+    max-width: 480px;
+    width:100%;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(232,169,184,0.5);
+    border-radius: 28px;
+    padding: 40px 32px;
+    text-align:center;
+    box-shadow: 0 20px 60px -20px rgba(196,103,127,0.35);
+    position:relative;
+    z-index:2;
+    animation: rise 0.7s ease;
+  }
+  @keyframes rise{
+    from{opacity:0; transform: translateY(24px);}
+    to{opacity:1; transform: translateY(0);}
+  }
+  .eyebrow{
+    font-size: 13px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--deep-rose);
+    font-weight:600;
+    margin-bottom: 14px;
+  }
+  h1{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size: 32px;
+    color: var(--plum);
+    margin-bottom: 12px;
+    line-height:1.2;
+  }
+  p.lead{
+    font-size:16px;
+    line-height:1.6;
+    color:#7a4f5c;
+    margin-bottom: 28px;
+  }
+  .question{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:24px;
+    color: var(--plum);
+    margin: 8px 0 28px;
+    line-height:1.4;
+  }
+  textarea, input[type=text]{
+    width:100%;
+    border: 1.5px solid var(--rose);
+    background: #fffdfc;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-family:'Quicksand', sans-serif;
+    font-size:15px;
+    color: var(--plum);
+    resize:none;
+    margin-bottom: 20px;
+    outline:none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  textarea:focus, input[type=text]:focus{
+    border-color: var(--deep-rose);
+    box-shadow: 0 0 0 4px rgba(196,103,127,0.12);
+  }
+  .btn{
+    display:inline-block;
+    background: linear-gradient(135deg, var(--deep-rose), var(--rose));
+    color:#fff;
+    border:none;
+    padding: 14px 34px;
+    border-radius: 999px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:0.3px;
+    cursor:pointer;
+    box-shadow: 0 10px 24px -8px rgba(196,103,127,0.55);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(196,103,127,0.6); }
+  .btn:active{ transform: translateY(0); }
+  .progress{
+    display:flex;
+    gap:6px;
+    justify-content:center;
+    margin-bottom: 26px;
+  }
+  .dot{
+    width:7px; height:7px; border-radius:50%;
+    background: rgba(196,103,127,0.25);
+    transition: background .3s, transform .3s;
+  }
+  .dot.active{ background: var(--deep-rose); transform: scale(1.3); }
+
+  .step{ display:none; }
+  .step.visible{ display:block; }
+
+  .apology-text{
+    font-size:16px;
+    line-height:1.85;
+    color:#6b3a4a;
+    text-align:left;
+    background: rgba(247,230,234,0.6);
+    border-left: 3px solid var(--rose);
+    padding: 20px 22px;
+    border-radius: 12px;
+    margin-bottom: 26px;
+    font-style: italic;
+  }
+
+  .final-name{
+    font-family:'Playfair Display', serif;
+    font-size:56px;
+    color: var(--deep-rose);
+    margin: 6px 0 4px;
+  }
+  .heart{
+    font-size: 46px;
+    margin: 18px 0;
+    animation: pulse 1.4s ease-in-out infinite;
+    display:inline-block;
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.15); }
+  }
+
+  .petals-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+  }
+  .petal{
+    position:absolute;
+    top:-40px;
+    font-size: 22px;
+    opacity:0.9;
+    animation-name: fall, sway;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+    will-change: transform;
+  }
+  @keyframes fall{
+    from{ transform: translateY(-10vh) rotate(0deg); }
+    to{ transform: translateY(110vh) rotate(360deg); }
+  }
+  @keyframes sway{
+    0%,100%{ margin-left: -30px; }
+    50%{ margin-left: 30px; }
+  }
+
+  .signature{
+    margin-top: 30px;
+    font-family:'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #9a6272;
+  }
+
+  @media (max-width:520px){
+    .card{ padding: 32px 22px; }
+    h1{ font-size:26px; }
+    .question{ font-size:20px; }
+    .final-name{ font-size:42px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .petal{ animation: none; display:none; }
+    .heart{ animation:none; }
+    .card{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="petals-layer" id="petalsLayer"></div>
+
+<div class="stage">
+  <div class="card">
+
+    <!-- STEP 0: Welcome -->
+    <div class="step visible" data-step="0">
+      <div class="eyebrow">From Hassan, to Reetu</div>
+      <h1>Hey Reetu 🌷</h1>
+      <p class="lead">I made you something. A few questions first, then something I need to say. Ready?</p>
+      <button class="btn" onclick="goTo(1)">Start</button>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step" data-step="1">
+      <div class="progress">
+        <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="eyebrow">Question 1 of 4</div>
+      <div class="question">What's my most annoying habit? 😅</div>
+      <textarea rows="3" placeholder="Be honest... I can take it"></textarea>
+      <br>
+      <button class="btn" onclick="goTo(2)">Next</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" data-step="2">
+      <div class="progress">
+        <div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="eyebrow">Question 2 of 4</div>
+      <div class="question">What do you like the most about me? 💭</div>
+      <textarea rows="3" placeholder="Take your time..."></textarea>
+      <br>
+      <button class="btn" onclick="goTo(3)">Next</button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" data-step="3">
+      <div class="progress">
+        <div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div>
+      </div>
+      <div class="eyebrow">Question 3 of 4</div>
+      <div class="question">Where do you see us in 7 or 10 years? 🏡</div>
+      <textarea rows="3" placeholder="Dream a little..."></textarea>
+      <br>
+      <button class="btn" onclick="goTo(4)">Next</button>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step" data-step="4">
+      <div class="progress">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div>
+      </div>
+      <div class="eyebrow">Question 4 of 4</div>
+      <div class="question">Are you willing to be my wifey? 💍</div>
+      <textarea rows="2" placeholder="yes / obviously yes / ..."></textarea>
+      <br>
+      <button class="btn" onclick="goTo(5)">Next</button>
+    </div>
+
+    <!-- STEP 5: Apology -->
+    <div class="step" data-step="5">
+      <div class="eyebrow">Before anything else</div>
+      <h1>I'm sorry, Reetu</h1>
+      <div class="apology-text">
+        I'm sorry for not telling you what happened. That wasn't fair to you, and I know it hurt you. I want you to know it was never intentional — I wasn't trying to hide anything from you or push you away. I should have just talked to you. I'm really, truly sorry, and I'll do better.
+      </div>
+      <button class="btn" onclick="goTo(6)">Continue</button>
+    </div>
+
+    <!-- STEP 6: Final -->
+    <div class="step" data-step="6">
+      <div class="eyebrow">Hassan &amp; Reetu</div>
+      <div class="heart">💗</div>
+      <div class="final-name">I love you</div>
+      <p class="lead" style="margin-top:14px;">More than I say it. Thank you for being patient with me.</p>
+      <div class="signature">— Hassan</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function goTo(step){
+    document.querySelectorAll('.step').forEach(el => el.classList.remove('visible'));
+    document.querySelector('.step[data-step="'+step+'"]').classList.add('visible');
+    if(step === 6){ startPetals(); }
+  }
+
+  let petalsStarted = false;
+  function startPetals(){
+    if(petalsStarted) return;
+    petalsStarted = true;
+    const layer = document.getElementById('petalsLayer');
+    const emojis = ['🌸','🌺','🌷','🌹','💮'];
+    const count = 40;
+    for(let i=0; i<count; i++){
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      const left = Math.random()*100;
+      const fallDuration = 6 + Math.random()*6;
+      const swayDuration = 2 + Math.random()*2;
+      const delay = Math.random()*8;
+      const size = 16 + Math.random()*14;
+      petal.style.left = left+'vw';
+      petal.style.fontSize = size+'px';
+      petal.style.animationDuration = fallDuration+'s, '+swayDuration+'s';
+      petal.style.animationDelay = (-delay)+'s, '+(-delay)+'s';
+      layer.appendChild(petal);
+    }
+  }
+</script>
+
+</body>
+</html>
